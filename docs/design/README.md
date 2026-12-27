@@ -25,7 +25,9 @@ A lookup checks both ends of each pair and sorts the partners. The data set has 
 
 A direct invalid call raises ValueError. An invalid MCP tool call returns an error result. Never substitute a default gate.
 
-## Planned chart pipeline
+## Chart pipeline
+
+[Phase 2](../astronomy/README.md) implements steps 1 and 2 in Python. Steps 3 and 4 remain planned.
 
 1. Resolve local birth time with an explicit time zone. Ask for clarification when a clock time repeats or does not exist. Preserve the resolved UTC instant.
 2. Compute planetary longitudes with a documented ephemeris, time scale and coordinate frame. Solve for the earlier instant where the Sun is 88° behind its birth longitude, accounting for wraparound.
