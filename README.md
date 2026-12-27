@@ -50,4 +50,6 @@ Use an integer from 1 through 64. The server needs no birth data or API key.
 - [Agent instructions](AGENTS.md) assign responsibilities and describe session recovery.
 - [Progress](PROGRESS.md) records current limits and next assignments.
 
+See [project credits and Codex disclosure](AUTHORS.md) for how the foundation was written.
+
 Released under the [MIT license](LICENSE).
