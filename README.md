@@ -1,18 +1,53 @@
-# human-design-gene-keys
-Human Design and Gene Keys chart calculations, visualisations, and ChatGPT app integration.
+# Human Design & Gene Keys
 
-## Local gate lookup
+Look up any of the 64 Human Design gates, its centre and its possible channel partners. The Python engine works offline. A local Model Context Protocol (MCP) server exposes the same lookup to compatible clients.
 
-Use Python 3.12. From the repository root run
+**Phase 1** covers 9 centres and 36 channels. The mapping still needs independent source review. Birth charts, Gene Keys profiles, interactive charts and a hosted ChatGPT app are planned.
+
+## Try a lookup
+
+From the repository root with Python 3.12, run this without installing dependencies.
+
+```sh
+python -c 'from engine import gate_details; print(gate_details(10))'
+```
+
+```text
+{'gate': 10, 'centre': 'G', 'partners': [20, 34, 57]}
+```
+
+Gate 10 can connect to gates 20, 34 and 57. This result alone cannot tell you which channels are active in a person's chart.
+
+## Run the MCP server
+
+On macOS or Linux, use two terminals in the repository root. On Windows, use
+`.venv\Scripts\python.exe` wherever the commands use `.venv/bin/python`.
 
 ```sh
 python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m unittest
+.venv/bin/python -m unittest -v
 .venv/bin/python server.py
 ```
 
-In a second terminal run `.venv/bin/python smoke.py` from the same folder.
-The local Streamable HTTP endpoint is http://127.0.0.1:8000/mcp.
-For example, get_gate_details with {"gate": 10} returns centre G and possible partners 20, 34 and 57.
-See [launch progress](PROGRESS.md) for limitations and agent responsibilities.
+Keep the first terminal open. In the second, run the client check.
+
+```sh
+.venv/bin/python smoke.py
+```
+
+Expect `MCP discovery, gate lookup and invalid inputs passed`. Stop the server with Ctrl+C.
+If the client cannot connect, check the first terminal for errors and confirm port 8000 is available.
+
+For a local MCP client, select Streamable HTTP and connect to
+`http://127.0.0.1:8000/mcp`. Call `get_gate_details` with `{"gate": 10}`.
+Use an integer from 1 through 64. The server needs no birth data or API key.
+
+## Project guides
+
+- [Design](docs/design/README.md) covers the architecture, data contract and planned chart experience.
+- [Workflow](docs/workflow/README.md) explains branches, tests, merges and phase reports.
+- [Agent instructions](AGENTS.md) assign responsibilities and describe session recovery.
+- [Progress](PROGRESS.md) records current limits and next assignments.
+
+Released under the [MIT license](LICENSE).
