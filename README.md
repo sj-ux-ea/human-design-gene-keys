@@ -4,6 +4,8 @@ Look up any of the 64 Human Design gates, its centre and its possible channel pa
 
 **Phase 1** covers 9 centres and 36 channels. The mapping still needs independent source review. Birth charts, Gene Keys profiles, interactive charts and a hosted ChatGPT app are planned.
 
+**Phase 2** adds [offline birth and design calculations](docs/astronomy/README.md) through Python. The MCP endpoint still serves gate lookup only.
+
 ## Try a lookup
 
 From the repository root with Python 3.12, run this without installing dependencies.

@@ -24,6 +24,8 @@ Use at most three concurrent specialists. Agree on inputs, outputs, units and fi
 
 ## Delivery rules
 
+- Assign one owner per file. Freeze shared interfaces before parallel work and coordinate any proposed changes with affected owners first. Preserve existing code outside the agreed scope. Obtain explicit user approval before refactoring working code.
+
 - Follow the [GitHub commit guide](docs/workflow/README.md#github-commits-with-codex). Review staged changes, protect commit email privacy and keep [project credits](AUTHORS.md) accurate.
 
 - Follow the branch, unit test, scenario test and merge sequence in the workflow. Report each completed phase to the user.

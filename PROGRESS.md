@@ -1,16 +1,24 @@
 # ChatGPT app launch
 
-The lead owns architecture, shared interfaces, delivery and release decisions. Three specialist roles are saved in .codex/agents. Use them in parallel for independent tasks and agree on interfaces before editing shared code.
+## Phase 1 · Gate lookup
 
-## First local milestone
+The local MCP server exposes get_gate_details. Its manual table still needs independent source verification. A partner indicates a possible connection. No chart activation is inferred.
 
-The only tool is get_gate_details. It returns possible channel partners and a centre for one gate. No personal data is required. The manual table needs independent source verification before release.
+## Phase 2 · Offline astronomy
 
-## Next assignments in order
+Branch `phase-2-astronomy`. The [Python interface](docs/astronomy/README.md) returns birth and design positions. The original gate lookup, server and client check are unchanged. No birth information is exposed through MCP.
 
-1. Calculations owns a reproducible UTC birth instant to solar longitude and gate calculation. Document ephemeris licensing, time scale and gate boundaries. Validation builds independent reference cases including boundary crossings before integration.
-2. Calculations adds planetary positions, the 88° solar arc, BodyGraph and Gene Keys sequences. Validation checks against independent fixtures and records discrepancies. Keep unverified properties out of public results.
-3. Integration adds validated chart tools, versioned REST and an accessible interactive chart. Check current Apps SDK requirements and exercise discovery and rendering in ChatGPT.
-4. Lead and validation review birth data handling, logging, rate limits, licensing and CI. Test a hosted HTTPS endpoint and rollback procedure before submission. Record release authorization and the deployed revision.
+| Owner | Files |
+| --- | --- |
+| Calculations | solar_system.py and its unit tests |
+| Integration | birth_time.py and its unit tests |
+| Validation | test_ephemeris_reference.py and docs/reference.md |
+| Lead | birth_sky.py, end-to-end tests, dependencies and project guides |
 
-The foundation is ready for development. Public app deployment is pending.
+Verified revision `48fbed8` with `python -m unittest` in two Python 3.12 environments (23 passing tests each) and `python smoke.py` against the live local server. The [independent comparison](docs/reference.md) passed for eight dates. The largest sampled Moon discrepancy was 0.018803° in 2100. This can affect boundary assignments.
+
+## Next assignment
+
+Phase 3 will map unrounded longitudes to Human Design gates and lines. Establish the wheel origin, ordering and boundary rules with independent examples before deriving chart properties. Flag near-boundary results where model uncertainty could change the assignment. Do not treat model agreement as proof of interpretative claims.
+
+Gene Keys, visualizations, chart API and ChatGPT integration, then release verification remain ahead. No hosted app has been deployed.
