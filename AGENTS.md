@@ -24,6 +24,8 @@ Use at most three concurrent specialists. Agree on inputs, outputs, units and fi
 
 ## Delivery rules
 
+- Follow the [GitHub commit guide](docs/workflow/README.md#github-commits-with-codex). Review staged changes, protect commit email privacy and keep [project credits](AUTHORS.md) accurate.
+
 - Follow the branch, unit test, scenario test and merge sequence in the workflow. Report each completed phase to the user.
 - Keep validation independent. Record reference sources, versions, tolerances and observed errors. Investigate disagreements before releasing affected results.
 - Use synthetic birth data in tests. Keep personal data, credentials and private email addresses out of commits and logs. Check redistribution rights for ephemerides, text and artwork.

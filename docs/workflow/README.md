@@ -36,3 +36,14 @@ For astronomy, include an independently sourced position, a 360° wraparound and
 5. Inform the user after every phase. Include the branch, merge link, delivered features, unit and scenario results, outstanding risks and next phase. If blocked, state what remains local and what prevented completion.
 
 Treat deployment as a separate milestone. Verify the hosted endpoint, privacy controls and rollback procedure before reporting a launch.
+
+## GitHub commits with Codex
+
+These are project conventions based on [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) and [OpenAI guidance for repository instructions](https://developers.openai.com/codex/guides/agents-md/).
+
+1. Read the applicable AGENTS.md files, check the current branch and inspect `git status -sb`. Preserve unrelated edits, including changes already staged by another contributor.
+2. Verify the Git identity locally before committing. Use the contributor's own [GitHub noreply address](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address) for privacy. Set it with `git config --local user.email "YOUR_GITHUB_NOREPLY_ADDRESS"` after replacing the placeholder. Keep GitHub email protection enabled.
+3. Stage explicit paths. Review `git diff --cached` for unintended files, secrets and personal data. Run `git diff --cached --check` before committing.
+4. Keep each commit focused on one change. Use a short descriptive subject such as `Reject ambiguous local birth times`. Explain the reason and verification in the body when helpful. Record only tests actually run.
+5. Keep [project credits](../../AUTHORS.md) accurate when the scope of AI contributions changes. Preserve real contributor attribution. Avoid invented identities, signatures or claims of human review.
+6. Follow the phase checks above before merging. If GitHub rejects a push with GH007, check both author and committer addresses across all unpublished commits. Correct affected local commits using the verified alias, compare the resulting files and retry without rewriting shared history.
