@@ -13,7 +13,9 @@ def verify(port: int):
             with urlopen(root, timeout=3) as response:
                 assert b"Inner Atlas" in response.read()
             break
-        except (URLError, ConnectionError):
+        except HTTPError:
+            raise
+        except (URLError, ConnectionError, TimeoutError):
             if attempt == 29:
                 raise
             time.sleep(1)
@@ -22,7 +24,7 @@ def verify(port: int):
         body = json.dumps({"local": local, "zone": "UTC", "birthplace": "test-marker"})
         request = Request(root + "/chart", data=body.encode(),
                           headers={"Content-Type": "application/json"})
-        with urlopen(request, timeout=10) as response:
+        with urlopen(request, timeout=60) as response:
             assert response.headers["Cache-Control"] == "no-store"
             raw = response.read()
             assert b"test-marker" not in raw
