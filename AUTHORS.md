@@ -23,3 +23,7 @@ Codex agents mapped the eleven spheres, checked the source associations and test
 ## Phase 5 · Studio
 
 Codex created the local interface, SVG BodyGraph and browser scenarios.
+
+## Phase 6 · Integrations
+
+Codex produced the versioned API, local MCP tools, widget and test harnesses.

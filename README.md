@@ -87,3 +87,10 @@ Run `python webapp.py` with the installed dependencies. Visit http://127.0.0.1:8
 The sample uses synthetic data. Enter the local time and select an IANA zone. The optional birthplace does not infer a zone. Click or keyboard-select a gate, centre, channel or planetary row. Filters affect channel halves. Gene Keys shows each path in reading order. Transits use UTC and Compare lists combined channels with each person's contribution. Print the visible view or download the underlying JSON. Handle exports as sensitive data.
 
 For browser regression checks install Playwright and Chromium separately and run `python browser_scenarios.py` against the running studio. The script uses Chromium on PATH or the Playwright installation. Neither is required for normal use.
+
+## Local integrations
+
+- [Chart MCP tools and interactive component](docs/mcp-guide.md) run separately from the original gate lookup. Start with `python chart_mcp.py --port 8101` and connect to http://127.0.0.1:8101/mcp.
+- [REST API](docs/api-guide.md) provides five endpoints and OpenAPI. Run `python api.py` and visit http://127.0.0.1:8002/openapi.json.
+
+Both services are for a trusted local machine. Hosted ChatGPT verification and public submission remain pending.

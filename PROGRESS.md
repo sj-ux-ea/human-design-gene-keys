@@ -28,3 +28,7 @@ Branch phase-4-gene-keys. Calculations owns gene_keys.py and its tests. Validati
 ## Phase 5 · Local chart studio
 
 Branch phase-5-visualizations. Integration owns web/graph.js, calculations owns webapp.py and the lead owns the UI and browser scenarios. Desktop (1366 px) and mobile (390 px) scenarios passed, including keyboard gate selection, all filters, sequence counts, a repeated hour, comparison and export. No geocoding or public hosting. Next is REST and MCP.
+
+## Phase 6 · Local integration
+
+Branch phase-6-chatgpt-integration. Integration owns chart_mcp.py and widget.html, validation owns api.py and the lead tested a simulated host. All 53 tests and the original MCP smoke test passed. The Playwright widget scenario verified initialization, nine centres and both sets of 13 activations. REST success schemas are generic JSON objects. Real ChatGPT rendering, HTTPS and public review remain unverified. Next is release preparation.

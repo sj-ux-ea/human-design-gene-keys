@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chart explorer</title>
+<style>
+body{margin:0;background:#faf8ef;color:#173e39;font:15px/1.5 system-ui}
+main{padding:18px}h2{font:normal 26px Georgia;margin:0}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button{padding:9px 13px;border:1px solid #547a72;border-radius:24px;background:white;color:inherit;font:inherit}
+button[aria-pressed=true]{background:#17544d;color:white}
+button:focus-visible{outline:3px solid #bb541c}
+ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+li{background:white;padding:9px;border-radius:8px;border-left:3px solid #cb9541}
+small{display:block}
+</style>
+<main>
+<h2>Chart explorer</h2>
+<p id="summary">Waiting for a chart…</p>
+<nav aria-label="Display"></nav>
+<ul aria-live="polite"></ul>
+<small id="note"></small>
+</main>
+<script>
+const labels = ['Centres','Personality','Design'];
+function render(chart) {
+  if (!chart?.graph?.centres || !chart.activations) return;
+  const { graph, profile, activations } = chart;
+  document.querySelector('#summary').textContent =
+    [graph.type, profile, graph.authority + ' authority'].join(' · ');
+  const nav = document.querySelector('nav');
+  nav.replaceChildren();
+  const list = document.querySelector('ul');
+  function show(tab) {
+    for (const button of nav.children)
+      button.setAttribute('aria-pressed',button.textContent === tab);
+    list.replaceChildren();
+    const centres = tab === 'Centres';
+    const values = centres ? graph.centres : activations[tab.toLowerCase()];
+    for (const [key, value] of Object.entries(values)) {
+      const item = document.createElement('li');
+      const label = document.createElement('small');
+      label.textContent = key.replaceAll('_',' ');
+      item.append(label, centres ? value : 'Gate ' + value.gate + ' · Line ' +
+        value.line + (value.near_line_boundary ? ' *' : ''));
+      list.append(item);
+    }
+    document.querySelector('#note').textContent = [
+      centres ? 'Symbolic chart for reflection.' : '* Near a line boundary.',
+      ...(chart.warnings || [])
+    ].join(' ');
+  }
+  for (const tab of labels) {
+    const button = document.createElement('button');
+    button.textContent = tab;
+    button.onclick = () => show(tab);
+    nav.append(button);
+  }
+  show(labels[0]);
+}
+const protocolVersion = '2026-01-26';
+const send = message => parent.postMessage({jsonrpc:'2.0', ...message}, '*');
+window.addEventListener('message', ({data,source}) => {
+  if (source !== parent || data?.jsonrpc !== '2.0') return;
+  if (data.id === 1 && data.result?.protocolVersion === protocolVersion)
+    send({method:'ui/notifications/initialized',params:{}});
+  if (data.method === 'ui/notifications/tool-result')
+    render(data.params?.structuredContent);
+});
+if (parent !== window) send({id:1,method:'ui/initialize',params:{
+  appInfo:{name:'Chart explorer',version:'1.0.0'},appCapabilities:{},protocolVersion
+}});
+render(window.openai?.toolOutput);
+</script>
+</html>
