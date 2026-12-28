@@ -2,7 +2,7 @@
 
 Look up any of the 64 Human Design gates, its centre and its possible channel partners. The Python engine works offline. A local Model Context Protocol (MCP) server exposes the same lookup to compatible clients.
 
-**Phase 1** covers 9 centres and 36 channels. The mapping still needs independent source review. Birth charts, Gene Keys profiles, interactive charts and a hosted ChatGPT app are planned.
+**Phase 1** covers 9 centres and 36 channels. The mapping still needs independent source review. See the local chart studio below for the later phases.
 
 **Phase 2** adds [offline birth and design calculations](docs/astronomy/README.md) through Python. The MCP endpoint still serves gate lookup only.
 
@@ -79,3 +79,11 @@ Use connection(first, second) on two chart results for a composite. Call transit
 ## Gene Keys
 
 Pass the calculated chart to `gene_keys.profile(chart)`. Each of the 11 spheres records its activation side, planet, key number (gate), line and boundary flag. Follow the ordered names in sequences to explore Activation, Venus and Pearl. Shared spheres refer to the same calculation, including Life's Work / Brand and Core / Vocation. See the [mapping review](docs/gene-keys.md). No proprietary readings are included.
+
+## Local chart studio
+
+Run `python webapp.py` with the installed dependencies. Visit http://127.0.0.1:8000 and choose New chart. Stop the gate-only server first because it uses the same port. Inner Atlas is a working title.
+
+The sample uses synthetic data. Enter the local time and select an IANA zone. The optional birthplace does not infer a zone. Click or keyboard-select a gate, centre, channel or planetary row. Filters affect channel halves. Gene Keys shows each path in reading order. Transits use UTC and Compare lists combined channels with each person's contribution. Print the visible view or download the underlying JSON. Handle exports as sensitive data.
+
+For browser regression checks install Playwright and Chromium separately and run `python browser_scenarios.py` against the running studio. The script uses Chromium on PATH or the Playwright installation. Neither is required for normal use.
