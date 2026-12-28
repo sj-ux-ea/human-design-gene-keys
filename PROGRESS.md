@@ -20,3 +20,7 @@ Verified revision `48fbed8` with `python -m unittest` in two Python 3.12 environ
 ## Phase 3 · Human Design
 
 Branch phase-3-human-design. Calculations owns bodygraph.py, integration owns cycles.py, validation owns test_hd_reference.py and the lead owns activations.py and human_design.py. Run python -m unittest (39 passing) and python smoke.py against server.py (passed). See [independent validation](docs/hd-reference.md) for the 0.041667° wheel discrepancy. No named cross catalogue, advanced variables or Chiron support. Next is the Gene Keys profile.
+
+## Phase 4 · Gene Keys
+
+Branch phase-4-gene-keys. Calculations owns gene_keys.py and its tests. Validation reviewed the [sources](docs/gene-keys.md). The lead tested a synthetic Kathmandu birth across all three paths. All 43 tests and the live MCP check passed. Next is the interactive chart interface.

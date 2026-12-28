@@ -15,3 +15,7 @@ Codex agents implemented clock conversion, ephemeris calculations and reference 
 ## Phase 3 · Human Design
 
 Codex implemented gate and line mapping, graph and chart calculations, cycle searches, tests and the phase verification workflow.
+
+## Phase 4 · Gene Keys
+
+Codex agents mapped the eleven spheres, checked the source associations and tested the paths. The lead added the birth-to-profile regression scenario.

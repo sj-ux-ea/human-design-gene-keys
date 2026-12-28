@@ -75,3 +75,7 @@ The two halves of each channel follow the order in its gates list. Personality i
 Use connection(first, second) on two chart results for a composite. Call transit with an aware datetime. Pass an aware birth instant and solar_return, saturn_return or uranus_opposition to return_time for the first direct crossing. Convert that UTC result to a naive UTC reading before calling calculate_chart with zone UTC. Retrograde repeats and Chiron are excluded.
 
 [Validation notes](docs/hd-reference.md) cover reference limits. Crosses use angle and ordered Sun/Earth gates. Named cross catalogues, colour, tone, base, variables and their interpretations remain unsupported. Review flagged line boundaries before interpreting a profile. These are interpretative conventions with no established scientific predictive validity.
+
+## Gene Keys
+
+Pass the calculated chart to `gene_keys.profile(chart)`. Each of the 11 spheres records its activation side, planet, key number (gate), line and boundary flag. Follow the ordered names in sequences to explore Activation, Venus and Pearl. Shared spheres refer to the same calculation, including Life's Work / Brand and Core / Vocation. See the [mapping review](docs/gene-keys.md). No proprietary readings are included.
