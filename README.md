@@ -1,96 +1,128 @@
 # Human Design & Gene Keys
 
-Look up any of the 64 Human Design gates, its centre and its possible channel partners. The Python engine works offline. A local Model Context Protocol (MCP) server exposes the same lookup to compatible clients.
+A friend and I both use Human Design, and we relied on a Human Design GPT inside ChatGPT. Then ChatGPT moved from GPTs to plugins in December 2026, and ours was gone. So we decided to make our own plugin and publish it.
 
-**Phase 1** covers 9 centres and 36 channels. The mapping still needs independent source review. See the local chart studio below for the later phases.
+This is that project. The charts already work on your own computer. The ChatGPT part is built, but not published yet.
 
-**Phase 2** adds [offline birth and design calculations](docs/astronomy/README.md) through Python. The MCP endpoint still serves gate lookup only.
+You give it a birth date, time and time zone. It works out the Human Design chart and the Gene Keys profile, and draws them on a page you can click through. Everything runs on your own computer, with no account or API key.
 
-## Try a lookup
+I set the scope and direction. OpenAI Codex wrote the code and tests, phase by phase. [Project credits](AUTHORS.md) has the details.
 
-From the repository root with Python 3.12, run this without installing dependencies.
+## What it does
 
-```sh
-python -c 'from engine import gate_details; print(gate_details(10))'
+| You want to | Use |
+|---|---|
+| See a chart and click through its gates, centres and channels | Chart website |
+| Follow the three Gene Keys paths: Activation, Venus and Pearl | Chart website, Python, API or MCP |
+| Compare two people's charts | Chart website, Python, API or MCP |
+| See where the planets are at a given moment | Chart website, Python, API or MCP |
+| Find a solar return, Saturn return or Uranus opposition | Python |
+| Call it from another program | REST API |
+| Use it from an AI assistant | MCP server |
+
+**Not included:** Chiron, named crosses, colour, tone, base, variables, and any text from the Human Design or Gene Keys books.
+
+**Still to do:** test it in the real ChatGPT, host it safely online and publish it. So far the ChatGPT part has been tested only on a simulated host.
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Birth date, time and time zone] --> B[Convert to UTC]
+    B --> C[Planet positions at birth]
+    B --> D[Planet positions when the Sun was 88 degrees earlier]
+    C --> E[Personality gates and lines]
+    D --> F[Design gates and lines]
+    E --> G[Channels, centres, type and profile]
+    F --> G
+    E --> H[Gene Keys: 11 spheres, 3 paths]
+    F --> H
+    G --> I[Website, Python, REST API, MCP]
+    H --> I
 ```
 
-```text
-{'gate': 10, 'centre': 'G', 'partners': [20, 34, 57]}
-```
+A few decisions behind it:
 
-Gate 10 can connect to gates 20, 34 and 57. This result alone cannot tell you which channels are active in a person's chart.
+- **It asks when a time is unclear.** When clocks go back, the same time happens twice, so you say which one. A time the clocks skipped is refused.
+- **It warns you near a line.** If a planet sits very close to the edge of a line, the result is marked for a second look.
+- **It keeps nothing.** Charts are not stored, and request logs are off. If you export a chart, look after the file, because it holds birth details.
 
-## Run the MCP server
+<a id="run-the-mcp-server"></a>
 
-On macOS or Linux, use two terminals in the repository root. On Windows, use
-`.venv\Scripts\python.exe` wherever the commands use `.venv/bin/python`.
+## Open the chart website
 
-```sh
-python -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m unittest -v
-.venv/bin/python server.py
-```
+You need Python 3.12.
 
-Keep the first terminal open. In the second, run the client check.
+1. Get the code.
 
-```sh
-.venv/bin/python smoke.py
-```
+   ```sh
+   git clone https://github.com/sj-ux-ea/human-design-gene-keys.git
+   cd human-design-gene-keys
+   ```
 
-Expect `MCP discovery, gate lookup and invalid inputs passed`. Stop the server with Ctrl+C.
-If the client cannot connect, check the first terminal for errors and confirm port 8000 is available.
+2. Install what it needs. On Windows, use `.venv\Scripts\python.exe` wherever you see `.venv/bin/python`.
 
-For a local MCP client, select Streamable HTTP and connect to
-`http://127.0.0.1:8000/mcp`. Call `get_gate_details` with `{"gate": 10}`.
-Use an integer from 1 through 64. The server needs no birth data or API key.
+   ```sh
+   python -m venv .venv
+   .venv/bin/python -m pip install -r requirements.txt
+   ```
 
-## Project guides
+3. Start it.
 
-- [Design](docs/design/README.md) covers the architecture, data contract and planned chart experience.
-- [Workflow](docs/workflow/README.md) explains branches, tests, merges and phase reports.
-- [Agent instructions](AGENTS.md) assign responsibilities and describe session recovery.
-- [Progress](PROGRESS.md) records current limits and next assignments.
+   ```sh
+   .venv/bin/python webapp.py
+   ```
 
-See [project credits and Codex disclosure](AUTHORS.md) for how the foundation was written.
+4. Open http://127.0.0.1:8000. You will see a sample chart made from an invented birth time.
+5. Click **New chart** and enter a date, time and time zone, such as `Asia/Kolkata`. The birthplace is optional and does not set the time zone.
 
-Released under the [MIT license](LICENSE).
+Press Ctrl+C in the terminal to stop it.
 
-## Human Design in Python
+## For developers
 
-With the [dependencies installed](#run-the-mcp-server), try a synthetic chart.
+### Python
 
 ```python
 from datetime import datetime
-from human_design import calculate_chart, connection
-from cycles import transit, return_time
+from human_design import calculate_chart
+from gene_keys import profile
 
 chart = calculate_chart(datetime(2024, 3, 21, 5, 45), "Asia/Kathmandu")
-print(chart["profile"], chart["cross"], chart["graph"]["type"])
-print([c for c in chart["graph"]["channels"] if c["status"] == "defined"])
+print(chart["profile"], chart["graph"]["type"])
+print(profile(chart)["sequences"])
 ```
 
-The two halves of each channel follow the order in its gates list. Personality is black, Design red, both striped, inactive white. Only completed channels define centres. Open means no active gate. Undefined means some activation without a completed channel. A hanging half is local to its channel.
+`human_design.connection(first, second)` compares two charts. `cycles.transit` and `cycles.return_time` cover transits and returns.
 
-Use connection(first, second) on two chart results for a composite. Call transit with an aware datetime. Pass an aware birth instant and solar_return, saturn_return or uranus_opposition to return_time for the first direct crossing. Convert that UTC result to a naive UTC reading before calling calculate_chart with zone UTC. Retrograde repeats and Chiron are excluded.
+### Servers
 
-[Validation notes](docs/hd-reference.md) cover reference limits. Crosses use angle and ordered Sun/Earth gates. Named cross catalogues, colour, tone, base, variables and their interpretations remain unsupported. Review flagged line boundaries before interpreting a profile. These are interpretative conventions with no established scientific predictive validity.
+| Start with | Address | What it gives |
+|---|---|---|
+| `python webapp.py` | http://127.0.0.1:8000 | Chart website |
+| `python api.py` | http://127.0.0.1:8002 | [REST API](docs/api-guide.md) |
+| `python chart_mcp.py` | http://127.0.0.1:8001/mcp | [MCP chart tools](docs/mcp-guide.md) |
+| `python server.py` | http://127.0.0.1:8000/mcp | MCP lookup for a single gate |
 
-## Gene Keys
+`webapp.py` and `server.py` use the same port, so run one at a time. All of them are for your own computer. Do not put them on the internet as they are.
 
-Pass the calculated chart to `gene_keys.profile(chart)`. Each of the 11 spheres records its activation side, planet, key number (gate), line and boundary flag. Follow the ordered names in sequences to explore Activation, Venus and Pearl. Shared spheres refer to the same calculation, including Life's Work / Brand and Core / Vocation. See the [mapping review](docs/gene-keys.md). No proprietary readings are included.
+### Tests
 
-## Local chart studio
+```sh
+.venv/bin/python -m unittest
+```
 
-Run `python webapp.py` with the installed dependencies. Visit http://127.0.0.1:8000 and choose New chart. Stop the gate-only server first because it uses the same port. Inner Atlas is a working title.
+Tests use invented birth times and one published example, never a real person's private details.
 
-The sample uses synthetic data. Enter the local time and select an IANA zone. The optional birthplace does not infer a zone. Click or keyboard-select a gate, centre, channel or planetary row. Filters affect channel halves. Gene Keys shows each path in reading order. Transits use UTC and Compare lists combined channels with each person's contribution. Print the visible view or download the underlying JSON. Handle exports as sensitive data.
+### Accuracy
 
-For browser regression checks install Playwright and Chromium separately and run `python browser_scenarios.py` against the running studio. The script uses Chromium on PATH or the Playwright installation. Neither is required for normal use.
+Dates from 1900 to 2100 are supported. Planet positions were compared with Swiss Ephemeris on eight dates. The largest Moon difference was about 0.02 degrees, which can matter right at the edge of a line. See the [astronomy check](docs/reference.md), the [chart check](docs/hd-reference.md) and the [Gene Keys check](docs/gene-keys.md).
 
-## Local integrations
+Human Design and Gene Keys are not scientifically proven. Use them for reflection.
 
-- [Chart MCP tools and interactive component](docs/mcp-guide.md) run separately from the original gate lookup. Start with `python chart_mcp.py --port 8101` and connect to http://127.0.0.1:8101/mcp.
-- [REST API](docs/api-guide.md) provides five endpoints and OpenAPI. Run `python api.py` and visit http://127.0.0.1:8002/openapi.json.
+### More
 
-Both services are for a trusted local machine. Hosted ChatGPT verification and public submission remain pending.
+[Design](docs/design/README.md) · [Workflow](docs/workflow/README.md) · [Progress](PROGRESS.md) · [Agent instructions](AGENTS.md)
+
+## Licence
+
+[MIT](LICENSE)
