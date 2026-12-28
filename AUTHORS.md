@@ -19,3 +19,7 @@ Codex implemented gate and line mapping, graph and chart calculations, cycle sea
 ## Phase 4 · Gene Keys
 
 Codex agents mapped the eleven spheres, checked the source associations and tested the paths. The lead added the birth-to-profile regression scenario.
+
+## Phase 5 · Studio
+
+Codex created the local interface, SVG BodyGraph and browser scenarios.

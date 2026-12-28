@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inner Atlas · Chart studio</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/graph.js"></script><script defer src="/app.js"></script>
+<header><strong><span>☼</span> Inner Atlas</strong><nav><button aria-pressed="true">BodyGraph</button><button>Gene Keys</button><button>Transits</button><button>Compare</button></nav>
+<button id="theme" aria-label="Toggle dark mode">◐</button><button class="primary" id="new">＋ New chart</button></header>
+<main>
+<div class="title"><div><small id="context">Sample chart</small><h1 id="title">BodyGraph</h1></div>
+<div><button id="print">Print</button> <button id="save">Export JSON ↓</button></div></div>
+<p id="message" role="status"></p>
+<section id="body">
+<div id="filters"><button data-filter="combined" aria-pressed="true">Combined</button><button data-filter="design">Design</button><button data-filter="personality">Personality</button><button data-filter="defined">Defined channels</button><button data-filter="hanging">Hanging gates</button></div>
+<div class="layout">
+<div class="panel" id="design"></div>
+<div id="graph"></div>
+<div class="panel" id="personality"></div>
+<aside><small>Chart summary</small><div id="summary"></div>
+<article aria-live="polite" id="selection"></article>
+<details><summary>Reading this chart</summary>Type describes how centres connect. Authority identifies the decision-making theme in this system. Profile pairs the two Sun lines. Definition counts connected groups. The cross lists the Personality and Design Sun and Earth gates.</details></aside>
+</div>
+<div class="legend"><i></i> Personality <i></i> Design <i></i> Both <i></i> Inactive</div>
+<p>Each half shows one gate. A completed channel defines its centres. Filters change the visible halves while centre colours retain the full chart definition. * Close to a line boundary.</p>
+<details><summary>Calculation details</summary><pre id="meta"></pre></details>
+</section>
+<section id="other" hidden></section>
+<footer>For reflection only · No established predictive validity · Birth details stay on the local server during calculation. Exported files contain sensitive dates.</footer>
+</main>
+<dialog id="dialog"><form id="birth" autocomplete="off"><h2>New chart</h2>
+<label>Local date and time<input name="local" type="datetime-local" step="1" required></label>
+<label>Birthplace (optional)<input name="birthplace" placeholder="City"></label>
+<label>Time zone<input name="zone" list="zones" required placeholder="Asia/Kathmandu"></label><datalist id="zones"></datalist>
+<p>Choose the zone in effect at birth. City names do not set it automatically.</p>
+<label>Repeated clock time<select name="fold"><option value="">Check automatically</option><option value="0">First occurrence</option><option value="1">Second occurrence</option></select></label>
+<p role="alert" id="error"></p><button type="button" id="cancel">Cancel</button> <button class="primary">Calculate</button></form></dialog>
+</html>

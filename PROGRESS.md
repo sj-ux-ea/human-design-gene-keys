@@ -24,3 +24,7 @@ Branch phase-3-human-design. Calculations owns bodygraph.py, integration owns cy
 ## Phase 4 · Gene Keys
 
 Branch phase-4-gene-keys. Calculations owns gene_keys.py and its tests. Validation reviewed the [sources](docs/gene-keys.md). The lead tested a synthetic Kathmandu birth across all three paths. All 43 tests and the live MCP check passed. Next is the interactive chart interface.
+
+## Phase 5 · Local chart studio
+
+Branch phase-5-visualizations. Integration owns web/graph.js, calculations owns webapp.py and the lead owns the UI and browser scenarios. Desktop (1366 px) and mobile (390 px) scenarios passed, including keyboard gate selection, all filters, sequence counts, a repeated hour, comparison and export. No geocoding or public hosting. Next is REST and MCP.
