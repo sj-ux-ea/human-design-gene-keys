@@ -11,3 +11,7 @@ This disclosure describes how the foundation was created. The [MIT license](LICE
 ## Phase 2 · Astronomy
 
 Codex agents implemented clock conversion, ephemeris calculations and reference tests. The lead integrated the Python birth and design calculation and wrote the end-to-end scenarios. The separate reference calculations provide a model comparison without implying human certification.
+
+## Phase 3 · Human Design
+
+Codex implemented gate and line mapping, graph and chart calculations, cycle searches, tests and the phase verification workflow.

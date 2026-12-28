@@ -17,8 +17,6 @@ Branch `phase-2-astronomy`. The [Python interface](docs/astronomy/README.md) ret
 
 Verified revision `48fbed8` with `python -m unittest` in two Python 3.12 environments (23 passing tests each) and `python smoke.py` against the live local server. The [independent comparison](docs/reference.md) passed for eight dates. The largest sampled Moon discrepancy was 0.018803° in 2100. This can affect boundary assignments.
 
-## Next assignment
+## Phase 3 · Human Design
 
-Phase 3 will map unrounded longitudes to Human Design gates and lines. Establish the wheel origin, ordering and boundary rules with independent examples before deriving chart properties. Flag near-boundary results where model uncertainty could change the assignment. Do not treat model agreement as proof of interpretative claims.
-
-Gene Keys, visualizations, chart API and ChatGPT integration, then release verification remain ahead. No hosted app has been deployed.
+Branch phase-3-human-design. Calculations owns bodygraph.py, integration owns cycles.py, validation owns test_hd_reference.py and the lead owns activations.py and human_design.py. Run python -m unittest (39 passing) and python smoke.py against server.py (passed). See [independent validation](docs/hd-reference.md) for the 0.041667° wheel discrepancy. No named cross catalogue, advanced variables or Chiron support. Next is the Gene Keys profile.

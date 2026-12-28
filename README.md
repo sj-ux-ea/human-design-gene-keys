@@ -55,3 +55,23 @@ Use an integer from 1 through 64. The server needs no birth data or API key.
 See [project credits and Codex disclosure](AUTHORS.md) for how the foundation was written.
 
 Released under the [MIT license](LICENSE).
+
+## Human Design in Python
+
+With the [dependencies installed](#run-the-mcp-server), try a synthetic chart.
+
+```python
+from datetime import datetime
+from human_design import calculate_chart, connection
+from cycles import transit, return_time
+
+chart = calculate_chart(datetime(2024, 3, 21, 5, 45), "Asia/Kathmandu")
+print(chart["profile"], chart["cross"], chart["graph"]["type"])
+print([c for c in chart["graph"]["channels"] if c["status"] == "defined"])
+```
+
+The two halves of each channel follow the order in its gates list. Personality is black, Design red, both striped, inactive white. Only completed channels define centres. Open means no active gate. Undefined means some activation without a completed channel. A hanging half is local to its channel.
+
+Use connection(first, second) on two chart results for a composite. Call transit with an aware datetime. Pass an aware birth instant and solar_return, saturn_return or uranus_opposition to return_time for the first direct crossing. Convert that UTC result to a naive UTC reading before calling calculate_chart with zone UTC. Retrograde repeats and Chiron are excluded.
+
+[Validation notes](docs/hd-reference.md) cover reference limits. Crosses use angle and ordered Sun/Earth gates. Named cross catalogues, colour, tone, base, variables and their interpretations remain unsupported. Review flagged line boundaries before interpreting a profile. These are interpretative conventions with no established scientific predictive validity.

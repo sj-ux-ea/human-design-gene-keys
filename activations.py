@@ -10,7 +10,7 @@ LINE_WIDTH = 360 / (64 * 6)
 
 
 def activation(longitude: float) -> dict:
-    """Half-open sectors. The 0.02 degree flag is a review aid, not an error bound."""
+    """Half-open sectors. The 0.062 degree flag is a review aid, not an error bound."""
     if type(longitude) not in (int, float) or not 0 <= longitude <= 360:
         raise ValueError("Expected a longitude from 0 to 360 degrees.")
     # Exact ratios preserve the side of a boundary even one float below it.
@@ -21,7 +21,7 @@ def activation(longitude: float) -> dict:
     return {
         "gate": WHEEL[sector],
         "line": line + 1,
-        "near_line_boundary": min(offset, LINE_WIDTH - offset) <= 0.02,
+        "near_line_boundary": min(offset, LINE_WIDTH - offset) <= 0.062,
     }
 
 
