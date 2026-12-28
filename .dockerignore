@@ -1,0 +1,6 @@
+*
+!*.py
+!web/
+!web/*
+!LICENSE
+!Dockerfile
