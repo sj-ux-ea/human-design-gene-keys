@@ -32,3 +32,7 @@ Branch phase-5-visualizations. Integration owns web/graph.js, calculations owns 
 ## Phase 6 · Local integration
 
 Branch phase-6-chatgpt-integration. Integration owns chart_mcp.py and widget.html, validation owns api.py and the lead tested a simulated host. All 53 tests and the original MCP smoke test passed. The Playwright widget scenario verified initialization, nine centres and both sets of 13 activations. REST success schemas are generic JSON objects. Real ChatGPT rendering, HTTPS and public review remain unverified. Next is release preparation.
+
+## Phase 7 · Packaging (not finished)
+
+Branch phase-7-deployment, not merged. It adds a Dockerfile for the chart website and a test that runs it with invented birth times. The latest container test on GitHub passed. Left to do: merge the branch, check the widget in the real ChatGPT, and decide whether to host anything. Hosting needs HTTPS, access limits and a privacy notice first.

@@ -27,14 +27,14 @@ A direct invalid call raises ValueError. An invalid MCP tool call returns an err
 
 ## Chart pipeline
 
-[Phase 2](../astronomy/README.md) implements steps 1 and 2 in Python. Steps 3 and 4 remain planned.
+All four steps are built. See [astronomy](../astronomy/README.md) for steps 1 and 2.
 
 1. Resolve local birth time with an explicit time zone. Ask for clarification when a clock time repeats or does not exist. Preserve the resolved UTC instant.
 2. Compute planetary longitudes with a documented ephemeris, time scale and coordinate frame. Solve for the earlier instant where the Sun is 88° behind its birth longitude, accounting for wraparound.
 3. Map both sets of positions into gates and lines. Derive BodyGraph properties and Gene Keys sequences from the same versioned inputs. Preserve unrounded values through boundary decisions.
 4. Expose verified results through shared schemas for MCP, REST and the chart interface. Include calculation version and relevant uncertainty. Keep birth data out of logs.
 
-## Planned chart experience
+## Chart experience
 
 Start with a readable summary and a keyboard-accessible gate list. Selecting a gate should highlight its centre and possible partners, then explain which channels are active and why. Pair colour with labels and line styles. On narrow screens, place details below the chart and keep the list usable without zooming.
 
