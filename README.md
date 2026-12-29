@@ -115,7 +115,7 @@ Tests use invented birth times and one published example, never a real person's 
 
 ### Accuracy
 
-Dates from 1900 to 2100 are supported. Planet positions were compared with Swiss Ephemeris on eight dates. The largest Moon difference was about 0.02 degrees, which can matter right at the edge of a line. See the [astronomy check](docs/reference.md), the [chart check](docs/hd-reference.md) and the [Gene Keys check](docs/gene-keys.md).
+Dates from 1900 to 2100 are supported. Planet positions were compared with Swiss Ephemeris on eight dates. The largest Moon difference was about 0.02 degrees, which can matter right at the edge of a line. Five charts were also compared with [Jovian Archive](docs/jovian-check.md), and every gate, line and type matches. See the [astronomy check](docs/reference.md), the [chart check](docs/hd-reference.md) and the [Gene Keys check](docs/gene-keys.md).
 
 Human Design and Gene Keys are not scientifically proven. Use them for reflection.
 
