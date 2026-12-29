@@ -27,3 +27,7 @@ Codex created the local interface, SVG BodyGraph and browser scenarios.
 ## Phase 6 · Integrations
 
 Codex produced the versioned API, local MCP tools, widget and test harnesses.
+
+## Phase 7 · Packaging and hosting
+
+Codex built the chart website container and wrote the Cloud Run start file. Claude found why the MCP container did not start, fixed it, and added its container, tests and deployment notes.

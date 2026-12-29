@@ -1,0 +1,8 @@
+*
+!*.py
+!web/
+!web/*
+!LICENSE
+!Dockerfile
+!widget.html
+!cloudrun/

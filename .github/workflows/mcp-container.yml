@@ -1,0 +1,22 @@
+name: MCP container
+on:
+  push:
+    branches: [phase-7-deployment, main]
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Owner-only files, as they were in the zip that failed to start
+      - run: chmod 600 *.py widget.html LICENSE
+      - run: docker build -f cloudrun/Dockerfile -t mcp:test .
+      - name: Exercise the container with an invented birth time
+        run: |
+          docker run -d --name mcp --read-only --cap-drop ALL --security-opt no-new-privileges -e PORT=8080 -e ATLAS_SERVICE_HOST=inner-atlas-test.a.run.app -p 127.0.0.1:18080:8080 mcp:test
+          trap 'docker logs --tail 40 mcp; docker stop mcp' EXIT
+          python3 mcp_scenario.py 18080

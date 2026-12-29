@@ -1,0 +1,20 @@
+name: Studio container
+on:
+  push:
+    branches: [phase-7-deployment, main]
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build -t chart:test .
+      - name: Exercise the read-only container with synthetic inputs
+        run: |
+          docker run -d --name studio --read-only --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:18000:8000 chart:test
+          trap 'docker logs --tail 40 studio; docker stop studio' EXIT
+          python3 release_scenario.py 18000

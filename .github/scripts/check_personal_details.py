@@ -49,7 +49,13 @@ def problems(text, words):
     return found
 
 
-def check_commit(commit, words):
+def owner_name(commit):
+    """The name in the licence is public already, so it may sign commits."""
+    match = re.search(r"^Copyright \(c\) \d{4} (.+)$", git("show", commit + ":LICENSE"), re.M)
+    return match.group(1).strip() if match else ""
+
+
+def check_commit(commit, words, owner=""):
     short = commit[:7]
     author, author_mail, committer, committer_mail, message = git(
         "show", "-s", "--format=%an%x00%ae%x00%cn%x00%ce%x00%B", commit).split("\0")
@@ -58,7 +64,9 @@ def check_commit(commit, words):
             yield short, "the " + who + " email", "an email address"
     for kind in problems(message, words):
         yield short, "the commit message", kind
-    if any(w.search(author + "\n" + committer) for w in words):
+    # Only the owner's exact name is allowed, and only here. Files and messages are still checked.
+    names = "\n".join(name for name in (author, committer) if name.strip() != owner)
+    if any(w.search(names) for w in words):
         yield short, "the author name", "a word from your private list"
     path, line, in_hunk = "", 0, False
     for row in git("-c", "core.quotepath=off", "show", "--format=", "--unified=0",
@@ -82,9 +90,10 @@ def main(base, head):
     words = blocked_words(os.environ.get("BLOCKED_WORDS", ""))
     if not words:
         print("::warning::BLOCKED_WORDS is empty, so names, birth dates and places were not checked.")
+    owner = owner_name(base)
     count = 0
     for commit in git("rev-list", "--reverse", base + ".." + head).split():
-        for short, where, kind in check_commit(commit, words):
+        for short, where, kind in check_commit(commit, words, owner):
             # A file name can itself hold a blocked word, so hide it if so
             if problems(where, words):
                 where = "a file whose name is also a problem"

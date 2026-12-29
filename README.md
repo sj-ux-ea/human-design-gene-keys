@@ -2,7 +2,7 @@
 
 A friend and I both use Human Design, and we relied on a Human Design GPT inside ChatGPT. Then ChatGPT moved from GPTs to plugins in December 2026, and ours was gone. So we decided to make our own plugin and publish it.
 
-This is that project. The charts already work on your own computer. The ChatGPT part is built, but not published yet.
+This is that project. The charts already work on your own computer. The ChatGPT part is built and tested, but not published yet.
 
 You give it a birth date, time and time zone. It works out the Human Design chart and the Gene Keys profile, and draws them on a page you can click through. Everything runs on your own computer, with no account or API key.
 
@@ -22,7 +22,7 @@ I set the scope and direction. OpenAI Codex wrote the code and tests, phase by p
 
 **Not included:** Chiron, named crosses, colour, tone, base, variables, and any text from the Human Design or Gene Keys books.
 
-**Still to do:** test it in the real ChatGPT, host it safely online and publish it. So far the ChatGPT part has been tested only on a simulated host.
+**Still to do:** add access limits and a privacy notice, then publish it. The MCP server runs on a private Google Cloud test service, and the first test chart worked in the real ChatGPT.
 
 ## How it works
 
@@ -103,7 +103,7 @@ print(profile(chart)["sequences"])
 | `python chart_mcp.py` | http://127.0.0.1:8001/mcp | [MCP chart tools](docs/mcp-guide.md) |
 | `python server.py` | http://127.0.0.1:8000/mcp | MCP lookup for a single gate |
 
-`webapp.py` and `server.py` use the same port, so run one at a time. All of them are for your own computer. Do not put them on the internet as they are.
+`webapp.py` and `server.py` use the same port, so run one at a time. All of them are for your own computer. Do not put them on the internet as they are. [Google Cloud Run](docs/mcp-guide.md#google-cloud-run) has its own start file.
 
 ### Tests
 
