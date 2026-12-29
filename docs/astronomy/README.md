@@ -35,7 +35,7 @@ The forward distance between these angles is 88° modulo 360. The elapsed time h
 
 [The solver](../../solar_system.py) brackets the earlier solar longitude between 94 and 84 days before birth. It retains unrounded positions. Each snapshot includes UTC, Julian date on the UTC convention and 13 tropical longitudes in degrees from 0 inclusive to 360 exclusive.
 
-The Sun, Moon and eight other planets use the ecliptic and equinox of date. Earth denotes the point opposite the Sun. Mean node longitude uses the Meeus polynomial without nutation. The south node is opposite the north node. Charts using true nodes may differ.
+The Sun, Moon and eight other planets use the ecliptic and equinox of date. Earth denotes the point opposite the Sun. The north node is the true node, worked out from the Moon's position and velocity. The south node is opposite it. Jovian Archive's charts also fit the true node. Charts made with the mean node can differ in line, and sometimes in gate and type.
 
 [Astronomy Engine 2.1.19](https://pypi.org/project/astronomy-engine/2.1.19/) is MIT licensed. It approximates UT with UTC and estimates terrestrial time using its Delta T model. Days have 86,400 seconds here. Leap-second input is unsupported. [tzdata 2025.2](https://pypi.org/project/tzdata/2025.2/) packages IANA 2025b under Apache-2.0. The resolver uses these packaged rules even if the operating system has different rules. Verify historical records, especially before 1970, and check for changes to local law after the data release.
 

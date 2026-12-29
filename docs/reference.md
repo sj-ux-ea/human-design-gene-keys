@@ -13,14 +13,18 @@ do not require Swiss Ephemeris or its data files.
    as 2440587.5 plus Unix seconds divided by 86400.
 2. Request longitude from Swiss Ephemeris `calc_ut` with `FLG_MOSEPH`
    and verify that flag in the returned mode. Use apparent geocentric tropical
-   ecliptic coordinates of date. For the mean ascending lunar node only,
-   include `FLG_NONUT` to leave out nutation. Derive the opposite node
+   ecliptic coordinates of date. For the ascending lunar node,
+   request the true node (`TRUE_NODE`, body 11). Derive the opposite node
    and the chart Earth by adding 180° modulo 360° to the node and Sun.
    These two values test conventions and are not independent observations.
 3. Bisect the interval 100 to 80 days before birth for 40 iterations.
    Where (birth Sun − trial Sun) modulo 360° exceeds 88°, move the lower
    time bound forward. Otherwise move the upper bound back. Record the
    midpoint to milliseconds and birth longitudes to eight decimal places.
+
+The node values were replaced on 29 December 2026, when the project moved from
+the mean node to the true node. They came from Swiss Ephemeris 2.10.03 built
+from its public source. The other values are unchanged.
 
 ## Acceptance criteria
 

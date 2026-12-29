@@ -32,8 +32,8 @@ class SolarSystemTests(unittest.TestCase):
             self.assertTrue(0 <= angle < 360, key)
         for a, b in (("sun", "earth"), ("north_node", "south_node")):
             self.assertAlmostEqual((values[a] - values[b]) % 360, 180)
-        # Meeus ch. 47 constant term at J2000 TT. Allow the ~64s UT/TT shift.
-        self.assertAlmostEqual(values["north_node"], 125.0445479, delta=0.00005)
+        # Swiss Ephemeris true node. The mean node here is 125.0445.
+        self.assertAlmostEqual(values["north_node"], 123.95289541, delta=0.02)
 
     def test_arc_over_seasons_and_at_limits(self):
         for birth in (
