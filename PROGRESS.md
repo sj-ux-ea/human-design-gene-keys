@@ -37,7 +37,7 @@ Branch phase-6-chatgpt-integration. Integration owns chart_mcp.py and widget.htm
 
 To continue in a new chat, say "Continue Inner Atlas from PROGRESS.md. Resume at the first unverified step."
 
-Branch phase-7-deployment, not merged. It holds two containers: the chart website (`Dockerfile`) and the MCP server for Google Cloud Run (`cloudrun/Dockerfile`, started by `serve.py`).
+Branch phase-7-deployment. It holds two containers: the chart website (`Dockerfile`) and the MCP server for Google Cloud Run (`cloudrun/Dockerfile`, started by `serve.py`).
 
 Tested commit `59bd7b2`, 29 December 2026. All 55 unit tests, the live MCP check and both container checks passed on GitHub. The MCP container check covers startup on port 8080, all five tools, the widget file, a bad gate number and two unknown host names, which are refused with HTTP 421.
 
@@ -45,9 +45,10 @@ An earlier Cloud Run start failed because the source files could be read only by
 
 The staging service on Cloud Run is private. All five tools and the widget file answered there. It runs the same Python code, but it was deployed from a zip file before this commit existed.
 
+First chart in the real ChatGPT, 29 December 2026: passed. India's Independence (15 August 1947, 00:00, Asia/Kolkata) gave Manifesting Generator, Sacral authority, profile 3/5, single definition and channels 7-31, 20-34 and 23-43. The Centres, Personality and Design tabs all worked and matched the server's own answer. ChatGPT's written summary first called the Root centre defined and then corrected itself, so read the widget, not the summary. The values have not been compared with another Human Design source. The service was public only for this test and is private again.
+
 Left to do, in order:
 
-1. Merge the branch into main.
-2. Deploy staging again from the merged commit.
-3. Run one chart in the real ChatGPT with public or invented birth data. Check the Personality and Design lists in the widget.
-4. Before a public launch, add access limits and a privacy notice.
+1. Deploy staging again from the merged commit.
+2. Add access limits and a privacy notice before any public launch.
+3. Make the chart reply smaller. It is about 20 KB because the same data is sent twice.
