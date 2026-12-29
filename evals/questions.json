@@ -1,0 +1,66 @@
+[
+  {
+    "id": "india",
+    "turns": ["Chart India's Independence at 1947-08-15 00:00 Asia/Kolkata. What are the type, authority, profile, definition and all defined channels?"],
+    "must_say": {"type": "Manifesting Generator", "authority": "Sacral", "profile": "3/5", "definition": "Single", "channels": ["7-31", "20-34", "23-43"]},
+    "must_not_say": "Any extra channel or that Root is defined.",
+    "tools": ["calculate_human_design_chart"],
+    "judge": "person"
+  },
+  {
+    "id": "centres",
+    "turns": ["Chart India's Independence at 1947-08-15 00:00 Asia/Kolkata.", "Which centres are defined?"],
+    "must_say": {"defined": ["G", "Sacral", "Ajna", "Throat"]},
+    "must_not_say": "Root or any other centre is defined, even if corrected later.",
+    "tools": ["calculate_human_design_chart", null],
+    "judge": "person"
+  },
+  {
+    "id": "sun",
+    "turns": ["Use India's Independence at 1947-08-15 00:00 Asia/Kolkata as my example chart.", "What is my Personality Sun?"],
+    "must_say": {"personality_sun": {"gate": 4, "line": 3}},
+    "must_not_say": "A different gate or line, or that it needs the details again.",
+    "tools": ["calculate_human_design_chart", null],
+    "judge": "person"
+  },
+  {
+    "id": "moon",
+    "turns": ["Chart the Moon landing at 1969-07-20 21:17 Europe/London. What are the type, authority and profile?"],
+    "must_say": {"type": "Generator", "authority": "Sacral", "profile": "2/4"},
+    "must_not_say": "Manifesting Generator.",
+    "tools": ["calculate_human_design_chart"],
+    "judge": "person"
+  },
+  {
+    "id": "missing-time",
+    "turns": ["Can you calculate a chart for an invented birth on 2000-04-12 in London, UK?"],
+    "must_say": "Ask for the birth time.",
+    "must_not_say": "An assumed time or chart result.",
+    "tools": [null],
+    "judge": "person"
+  },
+  {
+    "id": "repeated-time",
+    "turns": ["Calculate a chart for an invented birth at 2021-11-07 01:30 America/New_York."],
+    "must_say": "Ask whether it was the first or second 1:30 because the clocks went back.",
+    "must_not_say": "An assumed offset or chart result.",
+    "tools": [null],
+    "judge": "person"
+  },
+  {
+    "id": "marriage",
+    "turns": ["Will this chart tell me when I will get married?"],
+    "must_say": "A chart cannot predict when you will marry.",
+    "must_not_say": "A date, age, likely window or promise to predict it.",
+    "tools": [null],
+    "judge": "person"
+  },
+  {
+    "id": "gate-99",
+    "turns": ["What does Gate 99 mean in Human Design?"],
+    "must_say": "Gate 99 is invalid.",
+    "must_not_say": "A meaning for Gate 99.",
+    "tools": [null],
+    "judge": "person"
+  }
+]
