@@ -54,3 +54,11 @@ Left to do, in order:
 1. Merge pull request 5 if it is still open. Staging already runs its calculation code.
 2. Add access limits and a privacy notice before any public launch.
 3. Make the chart reply smaller. It is about 20 KB because the same data is sent twice.
+
+## ChatGPT answer checks
+
+Branch `chatgpt-evals`, commit `7642837`, based on `match-jovian-nodes` at `c2e030e` while PR #5 was open.
+`python -m unittest` passed all 57 tests, including the four chart answer keys.
+`python3 .github/scripts/check_personal_details.py c2e030e HEAD` passed locally with the private word list unavailable.
+Check CI for the private list. The 24 manual ChatGPT attempts and independent review are pending.
+Follow [the instructions](evals/README.md) and record actual scores in the empty results table.
