@@ -22,7 +22,7 @@ I set the scope and direction. OpenAI Codex wrote the code and tests, phase by p
 
 **Not included:** Chiron, named crosses, colour, tone, base, variables, and any text from the Human Design or Gene Keys books.
 
-**Still to do:** test it in the real ChatGPT, host it safely online and publish it. So far the ChatGPT part has been tested only on a simulated host.
+**Still to do:** test it in the real ChatGPT, add access limits and a privacy notice, and publish it. The MCP server runs on a private Google Cloud test service. The chart widget has been tested only on a simulated host.
 
 ## How it works
 
@@ -103,7 +103,7 @@ print(profile(chart)["sequences"])
 | `python chart_mcp.py` | http://127.0.0.1:8001/mcp | [MCP chart tools](docs/mcp-guide.md) |
 | `python server.py` | http://127.0.0.1:8000/mcp | MCP lookup for a single gate |
 
-`webapp.py` and `server.py` use the same port, so run one at a time. All of them are for your own computer. Do not put them on the internet as they are.
+`webapp.py` and `server.py` use the same port, so run one at a time. All of them are for your own computer. Do not put them on the internet as they are. [Google Cloud Run](docs/mcp-guide.md#google-cloud-run) has its own start file.
 
 ### Tests
 

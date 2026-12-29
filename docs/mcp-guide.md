@@ -36,3 +36,24 @@ For a local synthetic host check, run this from the repository root. The first i
 ```sh
 .venv/bin/python -c 'import json,chart_mcp as m; print(json.dumps(m.calculate_human_design_chart(m.Birth(local="2000-01-01T12:00",zone="UTC"))))' | python widget_scenario.py
 ```
+
+## Google Cloud Run
+
+`serve.py` starts the same five tools for Cloud Run. It listens on the port in `PORT` and accepts requests only for the host name in `ATLAS_SERVICE_HOST`. Give the host name alone, without `https://` or `/mcp`. Any other host name gets HTTP 421.
+
+Build and check the container from the repository root:
+
+```sh
+docker build -f cloudrun/Dockerfile -t mcp:test .
+docker run -d --rm --name mcp -e PORT=8080 -e ATLAS_SERVICE_HOST=inner-atlas-test.a.run.app -p 127.0.0.1:18080:8080 mcp:test
+python3 mcp_scenario.py 18080
+docker stop mcp
+```
+
+Tag the image for your own registry, push it, then deploy it as a private service. Replace the three values in capitals. `HOST` is the service address without `https://`. On a first deployment you learn it only afterwards, so deploy once and then set it.
+
+```sh
+gcloud run deploy SERVICE --image IMAGE --no-allow-unauthenticated --set-env-vars ATLAS_SERVICE_HOST=HOST --min-instances 0 --max-instances 1 --memory 512Mi
+```
+
+The server has no login of its own. If the service is made public, anyone with the address can use it.

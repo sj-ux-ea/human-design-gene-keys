@@ -33,6 +33,21 @@ Branch phase-5-visualizations. Integration owns web/graph.js, calculations owns 
 
 Branch phase-6-chatgpt-integration. Integration owns chart_mcp.py and widget.html, validation owns api.py and the lead tested a simulated host. All 53 tests and the original MCP smoke test passed. The Playwright widget scenario verified initialization, nine centres and both sets of 13 activations. REST success schemas are generic JSON objects. Real ChatGPT rendering, HTTPS and public review remain unverified. Next is release preparation.
 
-## Phase 7 · Packaging (not finished)
+## Phase 7 · Packaging and hosting (not finished)
 
-Branch phase-7-deployment, not merged. It adds a Dockerfile for the chart website and a test that runs it with invented birth times. The latest container test on GitHub passed. Left to do: merge the branch, check the widget in the real ChatGPT, and decide whether to host anything. Hosting needs HTTPS, access limits and a privacy notice first.
+To continue in a new chat, say "Continue Inner Atlas from PROGRESS.md. Resume at the first unverified step."
+
+Branch phase-7-deployment, not merged. It holds two containers: the chart website (`Dockerfile`) and the MCP server for Google Cloud Run (`cloudrun/Dockerfile`, started by `serve.py`).
+
+Tested commit `59bd7b2`, 29 December 2026. All 55 unit tests, the live MCP check and both container checks passed on GitHub. The MCP container check covers startup on port 8080, all five tools, the widget file, a bad gate number and two unknown host names, which are refused with HTTP 421.
+
+An earlier Cloud Run start failed because the source files could be read only by their owner and the container does not run as root. The container now gives those files to the user it runs as. The check removes the read permission first, so the same fault would fail the build.
+
+The staging service on Cloud Run is private. All five tools and the widget file answered there. It runs the same Python code, but it was deployed from a zip file before this commit existed.
+
+Left to do, in order:
+
+1. Merge the branch into main.
+2. Deploy staging again from the merged commit.
+3. Run one chart in the real ChatGPT with public or invented birth data. Check the Personality and Design lists in the widget.
+4. Before a public launch, add access limits and a privacy notice.
