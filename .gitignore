@@ -1,2 +1,8 @@
 __pycache__/
 .venv/
+# keys and passwords
+.env
+.env.*
+# birth details and saved charts
+/people/
+/*.json
