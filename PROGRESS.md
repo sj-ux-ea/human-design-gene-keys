@@ -62,3 +62,5 @@ Branch `chatgpt-evals`, commit `7642837`, based on `match-jovian-nodes` at `c2e0
 `python3 .github/scripts/check_personal_details.py c2e030e HEAD` passed locally with the private word list unavailable.
 Check CI for the private list. The 24 manual ChatGPT attempts and independent review are pending.
 Follow [the instructions](evals/README.md) and record actual scores in the empty results table.
+
+On `chatgpt-evals` at `5ce2976`, `python -m unittest test_evals test_jovian` passed all three tests. Four chart cases match the saved Jovian data using our graph rules for channels and centres. The other four check behavior. Fresh chart generation and manual ChatGPT scoring remain unverified.
