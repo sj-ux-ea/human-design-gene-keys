@@ -4,11 +4,12 @@ Astronomy Engine 2.1.19 (MIT) treats UTC as UT and estimates TT with its
 default Delta T model. UTC days here contain 86400 seconds, without explicit
 leap seconds. The Sun and planets include light time, and the planets use
 aberration. The Moon uses the library's geocentric lunar theory. All three
-use the true ecliptic and equinox of date. Mean nodes are conventional
-orbital elements, without nutation. Earth is the chart's anti-solar point.
+use the true ecliptic and equinox of date. The nodes are the true nodes,
+taken from the Moon's motion. Earth is the chart's anti-solar point.
 """
 
 from datetime import datetime, timedelta, timezone
+from math import atan2, degrees
 
 import astronomy as astro
 
@@ -39,20 +40,23 @@ def julian_date(instant: datetime) -> float:
     return 2451545.0 + _time(instant).ut
 
 
-def _mean_node(time: astro.Time) -> float:
-    # Meeus, Astronomical Algorithms, 2nd ed., ch. 47. Julian centuries of TT.
-    t = time.tt / 36525.0
-    return (
-        125.0445479 - 1934.1362891 * t + 0.0020754 * t**2
-        + t**3 / 467441 - t**4 / 60616000
-    ) % 360.0
+def _true_node(time: astro.Time) -> float:
+    """Ascending node of the Moon's actual orbit at this instant.
+
+    The plane comes from the Moon's position and velocity, so it includes the
+    short swings of up to about 1.7 degrees that a mean node leaves out.
+    """
+    moon = astro.RotateState(astro.Rotation_EQJ_ECT(time), astro.GeoMoonState(time))
+    normal_x = moon.y * moon.vz - moon.z * moon.vy
+    normal_y = moon.z * moon.vx - moon.x * moon.vz
+    return degrees(atan2(normal_x, -normal_y)) % 360.0
 
 
 def positions(instant: datetime) -> dict[str, float]:
     """Return longitudes in [0, 360) for births and earlier design instants."""
     time = _time(instant)
     sun = astro.SunPosition(time).elon
-    node = _mean_node(time)
+    node = _true_node(time)
     result = {
         "sun": sun,
         "earth": (sun + 180.0) % 360.0,

@@ -2,6 +2,7 @@ name: Phase tests
 on:
   push:
     branches: ['phase-*', main]
+  pull_request:
 permissions:
   contents: read
 jobs:

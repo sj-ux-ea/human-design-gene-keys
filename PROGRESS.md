@@ -37,18 +37,20 @@ Branch phase-6-chatgpt-integration. Integration owns chart_mcp.py and widget.htm
 
 To continue in a new chat, say "Continue Inner Atlas from PROGRESS.md. Resume at the first unverified step."
 
-Branch phase-7-deployment. It holds two containers: the chart website (`Dockerfile`) and the MCP server for Google Cloud Run (`cloudrun/Dockerfile`, started by `serve.py`).
+Merged into main in pull request 4. There are two containers: the chart website (`Dockerfile`) and the MCP server for Google Cloud Run (`cloudrun/Dockerfile`, started by `serve.py`).
 
 Tested commit `59bd7b2`, 29 December 2026. All 55 unit tests, the live MCP check and both container checks passed on GitHub. The MCP container check covers startup on port 8080, all five tools, the widget file, a bad gate number and two unknown host names, which are refused with HTTP 421.
 
 An earlier Cloud Run start failed because the source files could be read only by their owner and the container does not run as root. The container now gives those files to the user it runs as. The check removes the read permission first, so the same fault would fail the build.
 
-The staging service on Cloud Run is private. All five tools and the widget file answered there. It runs the same Python code, but it was deployed from a zip file before this commit existed.
+The staging service on Cloud Run is private. All five tools and the widget file answered there. It now runs commit `6b1b05e` from the match-jovian-nodes branch, deployed on 29 December 2026.
 
-First chart in the real ChatGPT, 29 December 2026: passed. India's Independence (15 August 1947, 00:00, Asia/Kolkata) gave Manifesting Generator, Sacral authority, profile 3/5, single definition and channels 7-31, 20-34 and 23-43. The Centres, Personality and Design tabs all worked and matched the server's own answer. ChatGPT's written summary first called the Root centre defined and then corrected itself, so read the widget, not the summary. The values have not been compared with another Human Design source. The service was public only for this test and is private again.
+First chart in the real ChatGPT, 29 December 2026: passed. India's Independence (15 August 1947, 00:00, Asia/Kolkata) gave Manifesting Generator, Sacral authority, profile 3/5, single definition and channels 7-31, 20-34 and 23-43. The Centres, Personality and Design tabs all worked and matched the server's own answer. ChatGPT's written summary first called the Root centre defined and then corrected itself, so read the widget, not the summary. Its node lines used the mean node and have since been corrected. The service was public only for this test and is private again.
+
+Moon's nodes corrected, 29 December 2026, in pull request 5 (branch match-jovian-nodes). The first comparison with Jovian Archive showed we used the mean node, which gave one of five charts the wrong type. The true node matches all 130 gates and lines. See [the check](docs/jovian-check.md). The same five charts were then run on the staging service, and all 130 matched there too. The widget has not been opened in ChatGPT since this change.
 
 Left to do, in order:
 
-1. Deploy staging again from the merged commit.
+1. Merge pull request 5 if it is still open. Staging already runs its calculation code.
 2. Add access limits and a privacy notice before any public launch.
 3. Make the chart reply smaller. It is about 20 KB because the same data is sent twice.
