@@ -3,3 +3,4 @@ pydantic>=2.11,<3
 astronomy-engine==2.1.19
 tzdata==2025.2
 -r requirements-api.txt
+-r gateway/requirements.txt
