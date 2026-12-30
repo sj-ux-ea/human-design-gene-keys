@@ -54,3 +54,7 @@ Left to do, in order:
 1. Merge pull request 5 if it is still open. Staging already runs its calculation code.
 2. Add access limits and a privacy notice before any public launch.
 3. Make the chart reply smaller. It is about 20 KB because the same data is sent twice.
+
+## Private staging OAuth
+
+Branch `feature/oauth-staging`, commit `6f33cce`. All 58 tests passed with `python -m unittest`. Gateway tests use signed test tokens and simulated network calls. See [gateway setup](gateway/README.md). Pending approval of Auth0 and gateway deployment, independent review, container build, live login, IAM verification and ChatGPT evals.
